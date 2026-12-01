@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { FeaturedCarousel } from "../components/FeaturedCarousel";
 import { SectionHeading } from "../components/SectionHeading";
 import { listPublicProperties } from "../lib/api";
-import { buildGeneralContactHref } from "../lib/contact";
 import type { PublicProperty } from "../types/property";
 
 export function HomePage() {
@@ -60,12 +59,9 @@ export function HomePage() {
             <Link className="button button-primary" to="/propiedades">
               Explorar propiedades
             </Link>
-            <a
-              className="button button-secondary"
-              href={buildGeneralContactHref()}
-            >
-              Hablar con un asesor
-            </a>
+            <Link className="button button-secondary" to="/arquitectura">
+              Arquitectura
+            </Link>
           </div>
         </div>
         <div className="hero-visual" aria-label="Identidad de TopHouse">
