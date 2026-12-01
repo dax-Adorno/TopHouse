@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/architecture.css";
 
@@ -67,6 +67,7 @@ function ProjectDrawing({
   project: (typeof projects)[number];
   plan?: boolean;
 }) {
+  const gridId = useId();
   return (
     <svg
       viewBox="0 0 600 300"
@@ -76,7 +77,7 @@ function ProjectDrawing({
     >
       <defs>
         <pattern
-          id={`grid-${project.id}-${plan}`}
+          id={gridId}
           width="30"
           height="30"
           patternUnits="userSpaceOnUse"
@@ -90,11 +91,7 @@ function ProjectDrawing({
           />
         </pattern>
       </defs>
-      <rect
-        width="600"
-        height="300"
-        fill={`url(#grid-${project.id}-${plan})`}
-      />
+      <rect width="600" height="300" fill={`url(#${gridId})`} />
       <g fill="none" stroke="currentColor" strokeWidth="2">
         {plan ? (
           <>
@@ -193,8 +190,99 @@ function ProjectDrawing({
   );
 }
 
+const viviendaViews = [
+  { label: "Fachada", image: "fachada", alt: "Render exterior de la vivienda" },
+  {
+    label: "Interior",
+    image: "interior",
+    alt: "Render del estar comedor y la cocina",
+  },
+  {
+    label: "Planta",
+    image: "planta",
+    alt: "Vista superior de la distribución de la vivienda",
+  },
+] as const;
+
+function FincaLaViviProject() {
+  const [view, setView] = useState<(typeof viviendaViews)[number]>(
+    viviendaViews[0],
+  );
+  const imageUrl = `/assets/finca-la-vivi-${view.image}.webp`;
+  const viewer = useRef<HTMLDialogElement>(null);
+
+  return (
+    <article className="architecture-feature" aria-labelledby="finca-title">
+      <div>
+        <p className="eyebrow">Barrio Finca La Vivi · 205 m²</p>
+        <h3 id="finca-title">Proyecto de vivienda unifamiliar</h3>
+        <p>
+          Vivienda de tres dormitorios, uno en suite con vestidor, y un baño
+          adicional. Cuenta con lavadero, cocina y estar comedor.
+        </p>
+        <p>
+          El proyecto incluye un estudio profesional con baño propio y una
+          galería con parrilla integrada.
+        </p>
+      </div>
+      <div className="architecture-hero-art">
+        <div
+          className="architecture-toolbar"
+          role="group"
+          aria-label="Vistas de Finca La Vivi"
+        >
+          {viviendaViews.map((option) => (
+            <button
+              key={option.image}
+              type="button"
+              aria-pressed={view === option}
+              onClick={() => setView(option)}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+        <button
+          className="architecture-render"
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => viewer.current?.showModal()}
+        >
+          <span className="architecture-render-frame">
+            <img src={imageUrl} alt={view.alt} loading="lazy" />
+            <img
+              className="property-photo-logo"
+              src="/assets/tophouse-logo.webp"
+              alt=""
+            />
+          </span>
+          <span className="architecture-render-label">Ampliar imagen</span>
+        </button>
+        <dialog
+          ref={viewer}
+          className="property-photo-viewer architecture-image-viewer"
+          aria-label={view.label}
+        >
+          <form method="dialog">
+            <button autoFocus>Cerrar</button>
+          </form>
+          <div className="architecture-render-frame">
+            <img src={imageUrl} alt={view.alt} loading="lazy" />
+            <img
+              className="property-photo-logo"
+              src="/assets/tophouse-logo.webp"
+              alt=""
+            />
+          </div>
+        </dialog>
+      </div>
+    </article>
+  );
+}
+
 export function ArchitecturePage() {
   const [filter, setFilter] = useState("Todos los proyectos");
+  const [planReady, setPlanReady] = useState(false);
   const visible = projects.filter(
     (project) =>
       filter === "Todos los proyectos" ||
@@ -208,6 +296,15 @@ export function ArchitecturePage() {
         className="architecture-hero"
         aria-labelledby="architecture-title"
       >
+        <div className="architecture-hero-reveal" aria-hidden="true">
+          <img
+            src="/assets/finca-la-vivi-planta.webp"
+            alt=""
+            fetchPriority="high"
+            onLoad={() => setPlanReady(true)}
+            onError={() => setPlanReady(true)}
+          />
+        </div>
         <div>
           <p className="eyebrow">TopHouse · Inmobiliaria & arquitectura</p>
           <h1 id="architecture-title">Arquitectura</h1>
@@ -222,9 +319,21 @@ export function ArchitecturePage() {
             Explorar proyectos ↓
           </a>
         </div>
-        <div className="architecture-hero-art">
-          <ProjectDrawing project={projects[0]} />
-          <span>Diseñar. Construir. Habitar.</span>
+        <div
+          className="architecture-scan-mask"
+          data-ready={planReady}
+          aria-hidden="true"
+        >
+          <div className="architecture-scanline">
+            <span className="architecture-crosshair">
+              <span className="architecture-scan-tools">
+                <span>╱ Línea</span>
+                <span>□ Rectángulo</span>
+                <span>○ Círculo</span>
+                <span>↔ Cota</span>
+              </span>
+            </span>
+          </div>
         </div>
       </section>
       <section
@@ -234,10 +343,10 @@ export function ArchitecturePage() {
       >
         <p className="eyebrow">Proyectos y obras</p>
         <h2 id="portfolio-title">Ideas que toman forma.</h2>
+        <FincaLaViviProject />
         <p className="architecture-demo-note">
-          Portfolio de muestra: los tres proyectos, sus estados y sus datos son
-          ficticios. Los dibujos son esquemas conceptuales, no planos aptos para
-          construcción.
+          Los tres proyectos de ejemplo que siguen son ficticios. Sus dibujos
+          son esquemas conceptuales sin escala.
         </p>
         <div
           className="architecture-filters"
