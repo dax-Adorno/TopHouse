@@ -8,12 +8,6 @@ const sections = {
     pending:
       "Próximamente compartiremos nuestra historia y el equipo detrás de TopHouse.",
   },
-  servicios: {
-    title: "Servicios",
-    description: "Inmobiliaria y arquitectura, en un mismo lugar.",
-    pending:
-      "Estamos preparando el detalle de nuestros servicios. Mientras tanto, podés consultar directamente con TopHouse.",
-  },
   proyectos: {
     title: "Proyectos",
     description: "Un espacio para conocer los proyectos de TopHouse.",
