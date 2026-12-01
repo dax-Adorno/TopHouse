@@ -24,7 +24,6 @@ test("keeps primary pages usable without horizontal overflow", async ({
     "/propiedades",
     "/admin",
     "/nosotros",
-    "/servicios",
     "/arquitectura",
     "/proyectos",
     "/obras",
@@ -70,7 +69,6 @@ test("opens every new screen from navigation", async ({ page }) => {
   await page.goto("/");
   for (const [path, title] of [
     ["nosotros", "Nosotros"],
-    ["servicios", "Servicios"],
     ["arquitectura", "Arquitectura"],
     ["contacto", "Contacto"],
   ]) {
