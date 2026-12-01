@@ -40,17 +40,19 @@ export function SiteLayout() {
           aria-label="Navegación principal"
           data-open={isMenuOpen}
         >
-          {publicNavigation.map(({ to, label }) => (
-            <NavLink key={to} to={to} end={to === "/"} onClick={closeMenu}>
-              {label}
-            </NavLink>
-          ))}
+          {publicNavigation
+            .filter(({ to }) => to !== "/contacto")
+            .map(({ to, label }) => (
+              <NavLink key={to} to={to} end={to === "/"} onClick={closeMenu}>
+                {label}
+              </NavLink>
+            ))}
           <a
             className="mobile-contact"
             href={buildGeneralContactHref()}
             onClick={closeMenu}
           >
-            {contactActionLabel()}
+            Agendar consulta
           </a>
         </nav>
         <div className="header-actions">
