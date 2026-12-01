@@ -1,11 +1,123 @@
 .architecture-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(440px, 65svh, 680px);
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 4rem;
-  align-items: center;
+  align-content: center;
   padding: var(--section-space) var(--gutter);
   color: white;
-  background: linear-gradient(120deg, #091b2b, #103e51);
+  background: radial-gradient(ellipse at 80% 20%, #153e55, #081521 70%);
+}
+.architecture-hero-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-image:
+    linear-gradient(#a2edfc20 1px, transparent 1px),
+    linear-gradient(90deg, #a2edfc20 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.architecture-hero-reveal img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 85% center;
+  opacity: 0.48;
+}
+.architecture-hero-reveal::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(100deg, #081521e6, #08152146);
+}
+.architecture-scan-mask {
+  --scan-duration: 5s;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(#a2edfc20 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, #a2edfc20 1px, transparent 1px) 0 0 / 32px 32px,
+    #081521;
+}
+.architecture-scan-mask[data-ready="true"] {
+  animation: architecture-scan var(--scan-duration) ease-in-out both;
+}
+.architecture-scanline {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1px;
+  background: #a2edfc;
+  box-shadow: 0 0 16px 2px #35d0f66b;
+}
+.architecture-crosshair {
+  position: absolute;
+  left: 50%;
+  width: 31px;
+  height: 31px;
+  transform: translate(-50%, -50%);
+  background:
+    linear-gradient(#dbfaff, #dbfaff) center / 1px 100% no-repeat,
+    linear-gradient(#dbfaff, #dbfaff) center / 100% 1px no-repeat;
+  top: 25%;
+}
+[data-ready="true"] .architecture-crosshair {
+  animation: architecture-trace var(--scan-duration) linear both;
+}
+.architecture-scan-tools {
+  position: absolute;
+  top: 100%;
+  left: 100%;
+  display: flex;
+  gap: 4px;
+  width: max-content;
+  padding: 4px;
+  border: 1px solid #60798d;
+  border-radius: 5px;
+  background: #101f2e;
+  color: #dbfaff;
+  font:
+    0.72rem/1.4 ui-monospace,
+    monospace;
+}
+.architecture-scan-tools > span {
+  padding: 0.3rem 0.45rem;
+  border-radius: 2px;
+  background: #193447;
+}
+@media (max-width: 520px) {
+  .architecture-scan-tools {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+  }
+}
+@keyframes architecture-scan {
+  to {
+    transform: translateX(calc(100% + 20px));
+  }
+}
+@keyframes architecture-trace {
+  0%,
+  70% {
+    top: 25%;
+  }
+  35%,
+  100% {
+    top: 72%;
+  }
+}
+.architecture-hero:focus-within .architecture-scan-mask {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .architecture-scan-mask {
+    display: none;
+  }
 }
 .architecture-hero h1 {
   font-size: clamp(3rem, 7vw, 6rem);
@@ -25,16 +137,45 @@
   margin-top: 1.5rem;
 }
 .architecture-hero-art {
-  color: var(--brand-cyan);
+  min-width: 0;
+  overflow: hidden;
   border: 1px solid #ffffff30;
-  padding: 1.5rem;
+  border-radius: 12px;
+  background: #101f2e;
+  box-shadow: 0 20px 60px #0005;
 }
-.architecture-hero-art span {
-  display: block;
-  text-align: center;
-  font-size: 0.75rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+.architecture-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.architecture-toolbar {
+  justify-content: space-between;
+  padding: 0.75rem;
+}
+.architecture-toolbar :is(select, button) {
+  min-height: 44px;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid #60798d;
+  border-radius: 5px;
+  color: white;
+  background: #152b3d;
+  color-scheme: dark;
+}
+.architecture-toolbar button[aria-pressed="true"] {
+  background: #b0f3ff;
+  color: #081521;
+  border-color: #b0f3ff;
+}
+.architecture-toolbar :is(button, select):is(:hover, :focus-visible) {
+  border-color: #e4c892;
+  outline-color: #e4c892;
+}
+.architecture-card-art,
+.architecture-plan {
+  background-color: #081521;
+  color: #a2edfc;
 }
 .architecture-drawing {
   display: block;
@@ -55,6 +196,65 @@
   max-width: 85ch;
   color: var(--muted);
   font-size: 0.9rem;
+}
+.architecture-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  align-items: start;
+  gap: clamp(1rem, 4vw, 3rem);
+  padding: clamp(1rem, 4vw, 2.5rem);
+  margin-bottom: 2rem;
+  color: white;
+  background: #081521;
+  border-radius: 12px;
+}
+.architecture-feature h3 {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.7rem);
+}
+.architecture-feature .eyebrow {
+  color: #a2edfc;
+}
+.architecture-render {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #081521;
+  color: #c2d9e6;
+  cursor: zoom-in;
+}
+.architecture-render-frame {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+.architecture-render-frame > img:first-child {
+  display: block;
+  width: auto;
+  max-height: min(52vw, 460px);
+}
+.architecture-image-viewer .architecture-render-frame {
+  margin-inline: auto;
+}
+.architecture-image-viewer .architecture-render-frame > img:first-child {
+  max-height: min(76dvh, calc(96dvh - 105px));
+}
+.architecture-image-viewer form {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.architecture-render-label {
+  display: block;
+  padding: 0.65rem 0.75rem;
+}
+@media (max-width: 700px) {
+  .architecture-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .architecture-filters {
   display: flex;
@@ -83,10 +283,10 @@
   border: 1px solid var(--line);
   background: white;
   min-width: 0;
+  overflow: hidden;
+  border-radius: 10px;
 }
 .architecture-card-art {
-  color: var(--brand-blue);
-  background: var(--cream);
   padding: 1.25rem 0.75rem;
 }
 .architecture-status {
@@ -153,8 +353,6 @@
   transform: rotate(45deg);
 }
 .architecture-plan {
-  background: var(--cream);
-  color: var(--brand-blue);
   margin: 0.5rem -1rem 1rem;
   padding: 0.5rem;
 }
@@ -195,10 +393,6 @@
   }
 }
 @media (max-width: 700px) {
-  .architecture-hero {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
   .architecture-card {
     display: block;
   }
