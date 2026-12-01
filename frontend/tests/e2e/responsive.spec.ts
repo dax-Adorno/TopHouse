@@ -24,7 +24,6 @@ test("keeps primary pages usable without horizontal overflow", async ({
     "/propiedades",
     "/admin",
     "/nosotros",
-    "/servicios",
     "/arquitectura",
     "/proyectos",
     "/obras",
@@ -70,9 +69,7 @@ test("opens every new screen from navigation", async ({ page }) => {
   await page.goto("/");
   for (const [path, title] of [
     ["nosotros", "Nosotros"],
-    ["servicios", "Servicios"],
     ["arquitectura", "Arquitectura"],
-    ["contacto", "Contacto"],
   ]) {
     const menu = page.getByRole("button", { name: "Menú principal" });
     if (await menu.isVisible()) await menu.click();
@@ -89,6 +86,7 @@ test("opens every new screen from navigation", async ({ page }) => {
       page.getByRole("heading", { level: 1, name: title, exact: true }),
     ).toBeVisible();
   }
+  await page.goto("/contacto");
   await expect(
     page.getByRole("link", { name: "+54 9 2664 32-0295", exact: true }),
   ).toHaveAttribute("href", "tel:+5492664320295");

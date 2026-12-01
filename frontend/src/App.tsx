@@ -22,20 +22,15 @@ export function App() {
           <Route path="propiedades" element={<CatalogPage />} />
           <Route path="propiedades/:slug" element={<PropertyDetailPage />} />
           <Route path="admin" element={<AdminPage />} />
-          {(
-            [
-              "nosotros",
-              "servicios",
-              "proyectos",
-              "obras",
-            ] as InstitutionalSection[]
-          ).map((section) => (
-            <Route
-              key={section}
-              path={section}
-              element={<InstitutionalPage section={section} />}
-            />
-          ))}
+          {(["nosotros", "proyectos", "obras"] as InstitutionalSection[]).map(
+            (section) => (
+              <Route
+                key={section}
+                path={section}
+                element={<InstitutionalPage section={section} />}
+              />
+            ),
+          )}
           <Route path="contacto" element={<ContactPage />} />
         </Route>
       </Routes>

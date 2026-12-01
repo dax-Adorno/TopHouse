@@ -306,12 +306,13 @@ button:disabled {
   gap: var(--space-2);
 }
 .hero-actions .button-secondary {
-  border-color: #ffffff7a;
-  color: white;
-  background: #04152040;
+  border-color: #e4c892;
+  color: var(--ink);
+  background: #e4c892;
 }
-.hero-actions .button-secondary:hover {
-  background: #ffffff15;
+.hero-actions .button-secondary:is(:hover, :focus-visible) {
+  border-color: #ffe5b8;
+  background: #ffe5b8;
 }
 .home-search {
   position: relative;
