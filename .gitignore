@@ -94,3 +94,6 @@ desktop.ini
 # ============================================================
 
 docker-compose.override.yml
+
+# Datos y fotos locales de la demo
+frontend/public/demo-local/

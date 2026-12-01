@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { buildGeneralContactHref, contactActionLabel } from "../lib/contact";
 import { publicNavigation } from "../lib/navigation";
+import { WhatsAppContact } from "./WhatsAppContact";
 
 export function SiteLayout() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -138,6 +139,7 @@ export function SiteLayout() {
           </p>
         </div>
       </footer>
+      <WhatsAppContact />
     </div>
   );
 }

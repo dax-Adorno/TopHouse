@@ -1,0 +1,119 @@
+.whatsapp-contact {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  grid-template-columns: minmax(0, 230px) 60px;
+  gap: 8px 12px;
+  align-items: center;
+  max-width: calc(100vw - 32px);
+}
+.whatsapp-caption {
+  display: grid;
+  align-items: center;
+  background: white;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+.whatsapp-caption > span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  animation: whatsapp-caption-enter 9s ease-in-out infinite;
+}
+.whatsapp-caption > span:nth-child(2) {
+  animation-delay: 3s;
+}
+.whatsapp-caption > span:nth-child(3) {
+  animation-delay: 6s;
+}
+@keyframes whatsapp-caption-enter {
+  0%,
+  33.333%,
+  100% {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+  4%,
+  29% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.whatsapp-button {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #087c43;
+  color: white;
+  box-shadow: 0 4px 18px #091b2b30;
+  animation: whatsapp-pulse 3s ease-out infinite;
+}
+@keyframes whatsapp-pulse {
+  0%,
+  45%,
+  100% {
+    transform: scale(1);
+  }
+  13% {
+    transform: scale(1.09);
+  }
+}
+.whatsapp-button:is(:hover, :focus-visible, [aria-disabled="true"]) {
+  animation: none;
+}
+.whatsapp-button:hover {
+  background: #066536;
+}
+.whatsapp-button[aria-disabled="true"] {
+  background: #526779;
+  cursor: wait;
+}
+.whatsapp-button svg {
+  width: 34px;
+  height: 34px;
+}
+.whatsapp-status {
+  grid-column: 1 / -1;
+  font-size: 0.75rem;
+  text-align: right;
+}
+.whatsapp-status:not(:empty) {
+  background: white;
+  color: var(--ink);
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-button,
+  .whatsapp-caption > span {
+    animation: none;
+  }
+  .whatsapp-caption > span:last-child {
+    opacity: 1;
+  }
+}
+@media (max-width: 520px) {
+  .whatsapp-contact {
+    grid-template-columns: minmax(0, 180px) 52px;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    gap: 6px 8px;
+  }
+  .whatsapp-button {
+    width: 52px;
+    height: 52px;
+  }
+  .whatsapp-caption {
+    font-size: 0.75rem;
+    padding: 8px 10px;
+  }
+}
