@@ -9,13 +9,15 @@ function getContactEmail(): string {
   );
 }
 
-function getWhatsAppNumber(): string | null {
+export function getWhatsAppNumber(): string | null {
   const configured = (
     import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined
   )
     ?.replace(/\D/g, "")
     .trim();
-  return configured && configured.length >= 8 ? configured : null;
+  return configured && /^\d{8,15}$/.test(configured)
+    ? configured
+    : "5492664320295";
 }
 
 function publicOrigin(): string {

@@ -33,6 +33,7 @@ export type PublicProperty = {
   estado: "publicada";
   destacada: boolean;
   imagenes: PropertyImage[];
+  videos?: { url: string }[];
   creado_en: string;
   actualizado_en: string;
 };

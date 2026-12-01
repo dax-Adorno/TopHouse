@@ -135,6 +135,17 @@
   cursor: pointer;
   list-style: none;
 }
+.architecture-card summary {
+  transition:
+    background var(--motion),
+    color var(--motion),
+    box-shadow var(--motion);
+}
+.architecture-card summary:is(:hover, :focus-visible) {
+  background: #ad894d16;
+  color: var(--ink);
+  box-shadow: inset 0 -2px #ad894d;
+}
 .architecture-card summary::-webkit-details-marker {
   display: none;
 }

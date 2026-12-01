@@ -76,18 +76,68 @@ function buildQuery(filters: PublicPropertyFilters): string {
   return query ? `?${query}` : "";
 }
 
-export const listPublicProperties = (
+async function loadDemoProperties(signal?: AbortSignal) {
+  const response = await fetch("/demo-local/propiedades.json", { signal });
+  if (!response.ok) throw new Error("No se pudo cargar el catálogo de prueba");
+  return (await response.json()) as PublicProperty[];
+}
+
+export const listPublicProperties = async (
   filters: PublicPropertyFilters = {},
   signal?: AbortSignal,
-) =>
-  request<PropertyPage>(`/api/v1/publico/propiedades${buildQuery(filters)}`, {
-    signal,
-  });
-export const getPublicProperty = (slug: string, signal?: AbortSignal) =>
-  request<PublicProperty>(
+): Promise<PropertyPage> => {
+  if (import.meta.env.VITE_DEMO_CATALOG === "true") {
+    const normalize = (value: string) => value.trim().toLowerCase();
+    const items = (await loadDemoProperties(signal)).filter(
+      (property) =>
+        (!filters.tipo_operacion ||
+          property.tipo_operacion === filters.tipo_operacion) &&
+        (!filters.tipo_propiedad ||
+          normalize(property.tipo_propiedad) ===
+            normalize(filters.tipo_propiedad)) &&
+        (!filters.localidad ||
+          normalize(property.localidad) === normalize(filters.localidad)) &&
+        (!filters.precio_min ||
+          (property.precio !== null &&
+            Number(property.precio) >= Number(filters.precio_min))) &&
+        (!filters.precio_max ||
+          (property.precio !== null &&
+            Number(property.precio) <= Number(filters.precio_max))) &&
+        (!filters.dormitorios_min ||
+          (property.dormitorios !== null &&
+            property.dormitorios >= Number(filters.dormitorios_min))) &&
+        (filters.destacada === undefined ||
+          property.destacada === filters.destacada),
+    );
+    const offset = filters.offset ?? 0;
+    const limit = filters.limit ?? 9;
+    return {
+      items: items.slice(offset, offset + limit),
+      total: items.length,
+      offset,
+      limit,
+    };
+  }
+  return request<PropertyPage>(
+    `/api/v1/publico/propiedades${buildQuery(filters)}`,
+    {
+      signal,
+    },
+  );
+};
+export const getPublicProperty = async (slug: string, signal?: AbortSignal) => {
+  if (import.meta.env.VITE_DEMO_CATALOG === "true") {
+    const property = (await loadDemoProperties(signal)).find(
+      (item) => item.slug === slug,
+    );
+    if (!property) throw new Error("No se encontró la propiedad");
+    return property;
+  }
+  return request<PublicProperty>(
     `/api/v1/publico/propiedades/${encodeURIComponent(slug)}`,
     { signal },
   );
+};
 
 export const login = (credentials: LoginCredentials) =>
   request<AdminUser>("/api/v1/auth/login", {

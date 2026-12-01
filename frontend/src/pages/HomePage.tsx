@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FeaturedCarousel } from "../components/FeaturedCarousel";
-import { PropertyPhoto } from "../components/PropertyPhoto";
 import { SectionHeading } from "../components/SectionHeading";
 import { listPublicProperties } from "../lib/api";
 import { buildGeneralContactHref } from "../lib/contact";
 import type { PublicProperty } from "../types/property";
 
 export function HomePage() {
+  const [introReady, setIntroReady] = useState(false);
   const [featured, setFeatured] = useState<PublicProperty[]>([]);
   const [featuredState, setFeaturedState] = useState<
     "loading" | "success" | "error"
@@ -31,19 +31,29 @@ export function HomePage() {
     return () => controller.abort();
   }, []);
 
-  const heroProperty = featured[0];
-  const heroImage =
-    heroProperty?.imagenes.find((image) => image.es_portada) ??
-    heroProperty?.imagenes[0];
-
   return (
     <>
-      <section className="hero-section">
-        {heroImage && (
-          <div className="hero-backdrop" aria-hidden="true">
-            <PropertyPhoto image={heroImage} alt="" priority />
+      <section className="hero-section" data-intro-ready={introReady}>
+        <div className="hero-backdrop" aria-hidden="true">
+          <img
+            className="property-photo"
+            src="/assets/home-hero.webp"
+            alt=""
+            width="1024"
+            height="768"
+            fetchPriority="high"
+            onLoad={() => setIntroReady(true)}
+            onError={() => setIntroReady(true)}
+          />
+          <div className="hero-mosaic">
+            {Array.from({ length: 60 }, (_, index) => (
+              <span
+                key={index}
+                data-wave={(index * 17 + Math.floor(index / 10)) % 6}
+              />
+            ))}
           </div>
-        )}
+        </div>
         <div className="hero-copy">
           <h1>Tu próximo lugar empieza con una buena elección.</h1>
           <div className="hero-actions">

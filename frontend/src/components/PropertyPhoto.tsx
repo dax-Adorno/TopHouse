@@ -7,11 +7,13 @@ export function PropertyPhoto({
   alt,
   thumbnail = false,
   priority = false,
+  branded = false,
 }: {
   image?: PropertyImage;
   alt: string;
   thumbnail?: boolean;
   priority?: boolean;
+  branded?: boolean;
 }) {
   const [failedSource, setFailedSource] = useState<string>();
   const source = thumbnail ? image?.url_thumbnail || image?.url : image?.url;
@@ -35,7 +37,7 @@ export function PropertyPhoto({
       </div>
     );
   }
-  return (
+  const photo = (
     <img
       className="property-photo"
       src={source}
@@ -47,5 +49,17 @@ export function PropertyPhoto({
       fetchPriority={priority ? "high" : "auto"}
       onError={() => setFailedSource(source)}
     />
+  );
+  return branded ? (
+    <div className="branded-property-photo">
+      {photo}
+      <img
+        className="property-photo-logo"
+        src="/assets/tophouse-logo.webp"
+        alt=""
+      />
+    </div>
+  ) : (
+    photo
   );
 }

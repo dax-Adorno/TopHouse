@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { PropertyPhoto } from "../components/PropertyPhoto";
 import { getPublicProperty } from "../lib/api";
@@ -36,6 +36,7 @@ export function PropertyDetailPage() {
   const [property, setProperty] = useState<PublicProperty | null>(null);
   const [state, setState] = useState<LoadState>("loading");
   const [selectedImage, setSelectedImage] = useState(0);
+  const photoViewer = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     if (!slug) return;
@@ -59,6 +60,10 @@ export function PropertyDetailPage() {
     [property],
   );
   const hero = gallery[selectedImage] ?? gallery[0];
+  const stepPhoto = (direction: number) =>
+    setSelectedImage(
+      (index) => (index + direction + gallery.length) % gallery.length,
+    );
 
   if (state === "loading") {
     return (
@@ -105,8 +110,62 @@ export function PropertyDetailPage() {
       </div>
       <div className="detail-gallery">
         <div className="detail-main-image">
-          <PropertyPhoto image={hero} alt={property.titulo} priority />
+          {hero?.url ? (
+            <button
+              type="button"
+              className="detail-photo-open"
+              onClick={() => photoViewer.current?.showModal()}
+            >
+              <PropertyPhoto
+                image={hero}
+                alt={property.titulo}
+                priority
+                branded
+              />
+              <span>Ampliar foto</span>
+            </button>
+          ) : (
+            <PropertyPhoto image={hero} alt={property.titulo} priority />
+          )}
         </div>
+        <dialog
+          ref={photoViewer}
+          className="property-photo-viewer"
+          aria-label="Fotos de la propiedad"
+          onKeyDown={(event) => {
+            if (
+              gallery.length < 2 ||
+              !["ArrowLeft", "ArrowRight"].includes(event.key)
+            )
+              return;
+            event.preventDefault();
+            stepPhoto(event.key === "ArrowLeft" ? -1 : 1);
+          }}
+        >
+          <form method="dialog">
+            <button type="submit" autoFocus>
+              Cerrar
+            </button>
+          </form>
+          <PropertyPhoto
+            image={hero}
+            alt={`${property.titulo}, foto ${selectedImage + 1}`}
+            branded
+          />
+          {gallery.length > 1 && (
+            <div className="photo-viewer-controls">
+              <button type="button" onClick={() => stepPhoto(-1)}>
+                Anterior
+              </button>
+              <span role="status">
+                {selectedImage + 1} de {gallery.length}
+              </span>
+              <button type="button" onClick={() => stepPhoto(1)}>
+                Siguiente
+              </button>
+            </div>
+          )}
+        </dialog>
         {gallery.length > 1 ? (
           <div className="detail-thumbs" aria-label="Galería de imágenes">
             {gallery.map((image, index) => (
@@ -123,6 +182,25 @@ export function PropertyDetailPage() {
           </div>
         ) : null}
       </div>
+      {!!property.videos?.length && (
+        <section className="detail-videos" aria-labelledby="property-videos">
+          <h2 id="property-videos">Videos de la propiedad</h2>
+          <div className="detail-video-grid">
+            {property.videos.map((video, index) => (
+              <video
+                key={video.url}
+                controls
+                playsInline
+                preload="none"
+                aria-label={`Video ${index + 1} de ${property.titulo}`}
+              >
+                <source src={video.url} type="video/mp4" />
+                Tu navegador no puede reproducir este video.
+              </video>
+            ))}
+          </div>
+        </section>
+      )}
       <div className="detail-content">
         <article className="detail-description">
           <p className="eyebrow">Concepto &amp; arquitectura</p>
