@@ -204,34 +204,55 @@ const viviendaViews = [
   },
 ] as const;
 
-function FincaLaViviProject() {
-  const [view, setView] = useState<(typeof viviendaViews)[number]>(
-    viviendaViews[0],
-  );
-  const imageUrl = `/assets/finca-la-vivi-${view.image}.webp`;
+const departamentosViews = [
+  {
+    label: "Vista del conjunto",
+    image: "conjunto",
+    alt: "Render de los departamentos y las cocheras",
+  },
+  {
+    label: "Fachada",
+    image: "fachada",
+    alt: "Render frontal de los departamentos",
+  },
+] as const;
+
+function FeaturedArchitectureProject({
+  id,
+  title,
+  location,
+  description,
+  views,
+}: {
+  id: string;
+  title: string;
+  location: string;
+  description: readonly string[];
+  views: readonly [
+    { label: string; image: string; alt: string },
+    ...{ label: string; image: string; alt: string }[],
+  ];
+}) {
+  const [view, setView] = useState(views[0]);
+  const imageUrl = `/assets/${id}-${view.image}.webp`;
   const viewer = useRef<HTMLDialogElement>(null);
 
   return (
-    <article className="architecture-feature" aria-labelledby="finca-title">
+    <article className="architecture-feature" aria-labelledby={`${id}-title`}>
       <div>
-        <p className="eyebrow">Barrio Finca La Vivi · 205 m²</p>
-        <h3 id="finca-title">Proyecto de vivienda unifamiliar</h3>
-        <p>
-          Vivienda de tres dormitorios, uno en suite con vestidor, y un baño
-          adicional. Cuenta con lavadero, cocina y estar comedor.
-        </p>
-        <p>
-          El proyecto incluye un estudio profesional con baño propio y una
-          galería con parrilla integrada.
-        </p>
+        <p className="eyebrow">{location}</p>
+        <h3 id={`${id}-title`}>{title}</h3>
+        {description.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
       </div>
       <div className="architecture-hero-art">
         <div
           className="architecture-toolbar"
           role="group"
-          aria-label="Vistas de Finca La Vivi"
+          aria-label={`Vistas de ${title}`}
         >
-          {viviendaViews.map((option) => (
+          {views.map((option) => (
             <button
               key={option.image}
               type="button"
@@ -343,7 +364,26 @@ export function ArchitecturePage() {
       >
         <p className="eyebrow">Proyectos y obras</p>
         <h2 id="portfolio-title">Ideas que toman forma.</h2>
-        <FincaLaViviProject />
+        <FeaturedArchitectureProject
+          id="finca-la-vivi"
+          title="Proyecto de vivienda unifamiliar"
+          location="Barrio Finca La Vivi · 205 m²"
+          description={[
+            "Vivienda de tres dormitorios, uno en suite con vestidor, y un baño adicional. Cuenta con lavadero, cocina y estar comedor.",
+            "El proyecto incluye un estudio profesional con baño propio y una galería con parrilla integrada.",
+          ]}
+          views={viviendaViews}
+        />
+        <FeaturedArchitectureProject
+          id="av-del-sol"
+          title="Proyecto de departamentos en Av. del Sol"
+          location="Av. del Sol · 6 viviendas de 70 m²"
+          description={[
+            "Conjunto de seis viviendas de 70 m² cada una, ubicado en el corazón de una manzana sobre Av. del Sol. Su distribución funcional y las cocheras propias lo hacen apto para estadías turísticas.",
+            "Cada departamento tiene dos dormitorios, un baño, cocina y estar comedor.",
+          ]}
+          views={departamentosViews}
+        />
         <p className="architecture-demo-note">
           Los tres proyectos de ejemplo que siguen son ficticios. Sus dibujos
           son esquemas conceptuales sin escala.
