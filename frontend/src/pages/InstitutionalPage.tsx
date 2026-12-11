@@ -4,9 +4,6 @@ import { buildGeneralContactHref, contactActionLabel } from "../lib/contact";
 const sections = {
   nosotros: {
     title: "Nosotros",
-    description: "TopHouse. Inmobiliaria y arquitectura en Merlo, San Luis.",
-    pending:
-      "Próximamente compartiremos nuestra historia y el equipo detrás de TopHouse.",
   },
   proyectos: {
     title: "Proyectos",
@@ -31,26 +28,71 @@ export function InstitutionalPage({
   const content = sections[section];
   return (
     <section
-      className="institutional-page"
+      className={
+        section === "nosotros"
+          ? "institutional-page about-page"
+          : "institutional-page"
+      }
       aria-labelledby="institutional-title"
     >
       <div className="institutional-heading">
         <p className="eyebrow">TopHouse · Merlo, San Luis</p>
         <h1 id="institutional-title">{content.title}</h1>
-        <p>{content.description}</p>
+        {section !== "nosotros" && <p>{sections[section].description}</p>}
       </div>
-      <div className="institutional-panel">
-        <span className="publication-status">Próximamente</span>
-        <p>{content.pending}</p>
-        <div className="institutional-actions">
-          <Link className="button button-primary" to="/contacto">
-            Consultar con TopHouse
-          </Link>
-          <Link className="button button-secondary" to="/propiedades">
-            Ver propiedades
-          </Link>
+      {section === "nosotros" ? (
+        <>
+          <div className="contact-grid">
+            <article className="institutional-panel">
+              <h2>De la idea al proyecto</h2>
+              <p>
+                En TopHouse reunimos inmobiliaria, arquitectura y diseño en
+                Merlo, San Luis. Trabajamos con un equipo de profesionales y
+                técnicos para adaptar cada propuesta a tus necesidades y a tu
+                presupuesto.
+              </p>
+              <p>
+                Desarrollamos planos y visualizaciones digitales para que puedas
+                ver el proyecto antes de invertir. También planificamos las
+                instalaciones pensando en cómo vas a usar el espacio a futuro.
+              </p>
+            </article>
+            <article className="institutional-panel">
+              <h2>En qué podemos ayudarte</h2>
+              <ul>
+                <li>
+                  Relevamientos, proyectos, planos municipales y presupuestos.
+                </li>
+                <li>Dirección técnica y obras llave en mano.</li>
+                <li>Ampliaciones, remodelaciones y locales comerciales.</li>
+                <li>Diseño de interiores, paisajismo y parquización.</li>
+                <li>Consultas inmobiliarias y alquileres temporarios.</li>
+              </ul>
+            </article>
+          </div>
+          <div className="institutional-actions about-actions">
+            <Link className="button button-primary" to="/arquitectura">
+              Ver proyectos
+            </Link>
+            <Link className="button button-secondary" to="/contacto">
+              Consultar con TopHouse
+            </Link>
+          </div>
+        </>
+      ) : (
+        <div className="institutional-panel">
+          <span className="publication-status">Próximamente</span>
+          <p>{sections[section].pending}</p>
+          <div className="institutional-actions">
+            <Link className="button button-primary" to="/contacto">
+              Consultar con TopHouse
+            </Link>
+            <Link className="button button-secondary" to="/propiedades">
+              Ver propiedades
+            </Link>
+          </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }

@@ -47,6 +47,96 @@
   gap: var(--space-2);
   flex-wrap: wrap;
 }
+.about-actions {
+  margin-top: var(--space-4);
+}
+.institutional-page.about-page {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  max-width: none;
+  padding-inline: max(var(--gutter), calc((100% - var(--content-width)) / 2));
+  color: #f1f8fc;
+  background:
+    linear-gradient(115deg, #000e, #000a),
+    radial-gradient(ellipse at 85% 0%, #087b9f, #101d2a 68%);
+}
+.about-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    #35d0f640 50%,
+    transparent 60%
+  );
+  animation: about-light-sweep 2.4s ease-in-out both;
+}
+.about-page :is(.institutional-heading, .institutional-panel, .about-actions) {
+  animation: about-content-enter 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.about-page .contact-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.about-page .institutional-panel {
+  animation-delay: 420ms;
+}
+.about-page .institutional-panel:nth-child(2) {
+  animation-delay: 900ms;
+}
+.about-page .about-actions {
+  animation-delay: 1350ms;
+}
+.about-page .about-actions:focus-within {
+  animation: none;
+}
+@keyframes about-light-sweep {
+  from {
+    transform: translateX(-75%);
+  }
+  to {
+    transform: translateX(75%);
+    opacity: 0;
+  }
+}
+@keyframes about-content-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-page::before {
+    display: none;
+  }
+  .about-page
+    :is(.institutional-heading, .institutional-panel, .about-actions) {
+    animation: none;
+  }
+}
+.about-page .eyebrow {
+  color: var(--brand-cyan);
+}
+.about-page .institutional-panel {
+  background: #ffffff0d;
+  border-color: #86cde84d;
+  border-top-color: var(--brand-cyan);
+}
+.about-page .institutional-panel > p {
+  color: #dae8f0;
+}
+.about-page .button-secondary {
+  color: #f1f8fc;
+}
+.about-page .button-secondary:hover {
+  background: #ffffff1a;
+}
+.about-page :focus-visible {
+  outline-color: var(--brand-cyan);
+}
 .contact-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
